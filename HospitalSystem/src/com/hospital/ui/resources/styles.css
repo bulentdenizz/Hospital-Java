@@ -1,0 +1,97 @@
+/* Base Styles */
+.main-container {
+    -fx-background-color: linear-gradient(to bottom right, #f8fafc, #f1f5f9);
+    -fx-font-family: 'Segoe UI', system-ui, sans-serif;
+}
+
+/* Header */
+.header-title {
+    -fx-font-size: 28px;
+    -fx-font-weight: bold;
+    -fx-fill: #1e293b;
+}
+
+.header-subtitle {
+    -fx-font-size: 14px;
+    -fx-fill: #64748b;
+}
+
+/* Cards */
+.card {
+    -fx-background-color: white;
+    -fx-background-radius: 16px;
+    -fx-effect: dropshadow(three-pass-box, rgba(0, 0, 0, 0.05), 15, 0, 0, 8);
+    -fx-padding: 24;
+}
+
+.card-title {
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-fill: #334155;
+}
+
+/* Inputs */
+.text-field {
+    -fx-background-color: #f1f5f9;
+    -fx-background-radius: 10px;
+    -fx-border-color: #e2e8f0;
+    -fx-border-radius: 10px;
+    -fx-padding: 10;
+    -fx-font-size: 14px;
+}
+
+.text-field:focused {
+    -fx-border-color: #3b82f6;
+    -fx-background-color: white;
+}
+
+/* Buttons */
+.button-primary {
+    -fx-background-color: #3b82f6;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-background-radius: 10px;
+    -fx-cursor: hand;
+    -fx-padding: 12 24;
+}
+
+.button-primary:hover {
+    -fx-background-color: #2563eb;
+}
+
+.button-emergency {
+    -fx-background-color: #ef4444;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-background-radius: 10px;
+    -fx-cursor: hand;
+    -fx-padding: 10 20;
+}
+
+.button-emergency:hover {
+    -fx-background-color: #dc2626;
+}
+
+/* List Views */
+.list-view {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+}
+
+.list-view .list-cell {
+    -fx-background-color: white;
+    -fx-background-radius: 8px;
+    -fx-padding: 12;
+    -fx-margin: 4 0;
+    -fx-text-fill: #475569;
+}
+
+.list-view .list-cell:filled:hover {
+    -fx-background-color: #f8fafc;
+}
+
+.list-view .list-cell:selected {
+    -fx-background-color: #eff6ff;
+    -fx-text-fill: #2563eb;
+    -fx-font-weight: bold;
+}

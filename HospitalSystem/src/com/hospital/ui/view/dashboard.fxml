@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Text?>
+
+<AnchorPane prefHeight="650.0" prefWidth="950.0" styleClass="main-container" stylesheets="@../resources/styles.css" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.hospital.ui.controller.HospitalController">
+    <children>
+        <VBox spacing="24.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+            <padding>
+                <Insets bottom="32.0" left="32.0" right="32.0" top="32.0" />
+            </padding>
+            <children>
+                <HBox alignment="CENTER_LEFT">
+                    <children>
+                        <VBox>
+                            <children>
+                                <Text styleClass="header-title" text="Hospital Management Pro" />
+                                <Text styleClass="header-subtitle" text="Administrative Dashboard" />
+                            </children>
+                        </VBox>
+                    </children>
+                </HBox>
+                
+                <HBox spacing="32.0" VBox.vgrow="ALWAYS">
+                    <children>
+                        <VBox spacing="20.0" styleClass="card" HBox.hgrow="SOMETIMES" minWidth="320">
+                            <children>
+                                <Text styleClass="card-title" text="New Patient Intake" />
+                                <VBox spacing="12.0">
+                                    <children>
+                                        <TextField fx:id="nameField" promptText="Full Name" />
+                                        <TextField fx:id="idField" promptText="Patient ID #" />
+                                        <CheckBox fx:id="emergencyCheck" text="Emergency Case" />
+                                        <Button fx:id="registerBtn" maxWidth="1.7976931348623157E308" onAction="#handleRegistration" styleClass="button-primary" text="Register Patient" />
+                                    </children>
+                                </VBox>
+                                <Separator />
+                                <Text styleClass="card-title" text="Patient Lookup" />
+                                <HBox spacing="8.0">
+                                    <children>
+                                        <TextField fx:id="searchField" promptText="Enter ID" HBox.hgrow="ALWAYS" />
+                                        <Button onAction="#handleSearch" text="Locate" />
+                                    </children>
+                                </HBox>
+                                <Label fx:id="searchStatus" />
+                            </children>
+                        </VBox>
+                        
+                        <VBox spacing="20.0" HBox.hgrow="ALWAYS">
+                            <children>
+                                <VBox spacing="12.0" styleClass="card" VBox.vgrow="ALWAYS">
+                                    <children>
+                                        <HBox alignment="CENTER_LEFT">
+                                            <children>
+                                                <Text styleClass="card-title" text="Emergency Treatment Stack (LIFO)" />
+                                                <Region HBox.hgrow="ALWAYS" />
+                                                <Button fx:id="popEmergencyBtn" onAction="#handleProcessEmergency" styleClass="button-emergency" text="Treat Next" />
+                                            </children>
+                                        </HBox>
+                                        <ListView fx:id="emergencyListView" VBox.vgrow="ALWAYS" />
+                                    </children>
+                                </VBox>
+                                
+                                <VBox spacing="12.0" styleClass="card" VBox.vgrow="ALWAYS">
+                                    <children>
+                                        <HBox alignment="CENTER_LEFT">
+                                            <children>
+                                                <Text styleClass="card-title" text="Normal Care Queue (FIFO)" />
+                                                <Region HBox.hgrow="ALWAYS" />
+                                                <Button fx:id="popNormalBtn" onAction="#handleProcessNormal" styleClass="button-primary" text="Admit Next" />
+                                            </children>
+                                        </HBox>
+                                        <ListView fx:id="normalListView" VBox.vgrow="ALWAYS" />
+                                    </children>
+                                </VBox>
+                            </children>
+                        </VBox>
+                    </children>
+                </HBox>
+            </children>
+        </VBox>
+    </children>
+</AnchorPane>
